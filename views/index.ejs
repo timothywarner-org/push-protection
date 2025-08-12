@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="container">
+                <h1>Globomantics</h1>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/api/products">Products</a></li>
+                    <li><a href="/api/users">Users</a></li>
+                    <% if (user) { %>
+                        <!-- VULNERABILITY: XSS - user data not escaped (intentional for GHAS demo) -->
+                        <li>Welcome, <%- user.username %></li>
+                        <li><a href="/logout">Logout</a></li>
+                    <% } else { %>
+                        <li><a href="/login">Login</a></li>
+                    <% } %>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <h2>Welcome to Globomantics Secure Platform</h2>
+            <p>Your trusted partner in enterprise solutions.</p>
+            
+            <div class="features">
+                <div class="feature">
+                    <h3>Secure Authentication</h3>
+                    <p>Industry-leading security for your data</p>
+                </div>
+                <div class="feature">
+                    <h3>Product Management</h3>
+                    <p>Comprehensive product catalog system</p>
+                </div>
+                <div class="feature">
+                    <h3>User Administration</h3>
+                    <p>Complete user lifecycle management</p>
+                </div>
+            </div>
+
+            <!-- VULNERABILITY: Reflected content without sanitization (intentional for GHAS demo) -->
+            <% if (typeof message !== 'undefined') { %>
+                <div class="alert"><%- message %></div>
+            <% } %>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Globomantics. All rights reserved.</p>
+            <!-- VULNERABILITY: Version disclosure (intentional for GHAS demo) -->
+            <p>Version: 1.0.0 | Node: <%= process.version %></p>
+        </div>
+    </footer>
+
+    <!-- VULNERABILITY: Inline script without CSP (intentional for GHAS demo) -->
+    <script>
+        // User tracking without consent
+        const userData = <%- JSON.stringify(user) %>;
+        console.log('User data:', userData);
+    </script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

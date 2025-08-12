@@ -1,0 +1,52 @@
+# CodeQL configuration for enhanced security analysis
+name: "Globomantics Security Configuration"
+
+# Disable default queries to use custom selection
+disable-default-queries: false
+
+# Query suites to run
+queries:
+  - uses: security-extended
+  - uses: security-and-quality
+  - uses: security-experimental
+
+# Custom query patterns for Globomantics-specific vulnerabilities
+query-filters:
+  - include:
+      problem.severity: 
+        - error
+        - warning
+        - recommendation
+  - include:
+      tags contain:
+        - security
+        - vulnerability
+        - injection
+        - xss
+        - csrf
+        - authentication
+        - authorization
+
+# Paths to analyze
+paths:
+  - src
+  - routes
+  - controllers
+  - models
+  - middleware
+  - utils
+
+# Paths to ignore
+paths-ignore:
+  - node_modules
+  - test
+  - tests
+  - "**/*.test.js"
+  - "**/*.spec.js"
+
+# Additional packs for JavaScript/TypeScript analysis
+packs:
+  - codeql/javascript-queries
+
+# Enable additional security checks
+config-file: .github/codeql/javascript-config.yml

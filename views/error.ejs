@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - Globomantics</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="error-container">
+        <h1>Error <%= error.status || 500 %></h1>
+        <!-- VULNERABILITY: Error message injection (intentional for GHAS demo) -->
+        <p><%- message %></p>
+        
+        <!-- VULNERABILITY: Stack trace exposure (intentional for GHAS demo) -->
+        <% if (stack) { %>
+            <pre class="error-stack"><%- stack %></pre>
+        <% } %>
+        
+        <a href="/" class="btn">Return to Home</a>
+    </div>
+</body>
+</html>

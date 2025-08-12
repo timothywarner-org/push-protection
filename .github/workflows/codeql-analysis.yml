@@ -1,0 +1,60 @@
+# CodeQL Security Analysis Workflow for Globomantics
+# This workflow performs semantic code analysis to identify vulnerabilities
+name: "CodeQL Advanced Security Analysis"
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    # Run analysis daily at 2 AM UTC
+    - cron: '0 2 * * *'
+
+jobs:
+  analyze:
+    name: Analyze Code Security
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [ 'javascript' ]
+        # CodeQL supports [ 'cpp', 'csharp', 'go', 'java', 'javascript', 'python', 'ruby' ]
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    # Initialize CodeQL tools for scanning
+    - name: Initialize CodeQL
+      uses: github/codeql-action/init@v2
+      with:
+        languages: ${{ matrix.language }}
+        # Enable advanced security queries
+        queries: security-extended,security-and-quality
+        # Specify configuration file for custom queries
+        config-file: ./.github/codeql/codeql-config.yml
+
+    # Build the application (if compiled language)
+    - name: Install dependencies
+      run: |
+        npm ci
+        echo "Dependencies installed for CodeQL analysis"
+
+    # Perform CodeQL Analysis
+    - name: Perform CodeQL Analysis
+      uses: github/codeql-action/analyze@v2
+      with:
+        category: "/language:${{matrix.language}}"
+
+    # Upload SARIF results
+    - name: Upload SARIF results
+      uses: github/codeql-action/upload-sarif@v2
+      if: always()
+      with:
+        sarif_file: results.sarif
