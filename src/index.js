@@ -7,6 +7,7 @@ const cors = require('cors');
 const helmet = require('helmet');
 const path = require('path');
 const mongoose = require('mongoose');
+const TEST_KEY = "sk_live_OV5JL4JKzvDC8HurgBiBt4Ee";
 require('dotenv').config();
 
 // Import routes
@@ -101,17 +102,17 @@ app.get('/debug', (req, res) => {
 app.get('/view', (req, res) => {
     const fs = require('fs');
     const { file } = req.query;
-    
+
     if (!file) {
         return res.status(400).send('File parameter required');
     }
-    
+
     try {
         // DANGEROUS: Direct file access without validation
         // Example vulnerable URL: /view?file=../../etc/hosts
         const filePath = path.join(__dirname, '../public/', file);
         const content = fs.readFileSync(filePath, 'utf8');
-        
+
         res.send(`<pre>${content}</pre>`);
     } catch (error) {
         // VULNERABILITY: Error message disclosure

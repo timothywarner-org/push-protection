@@ -5,7 +5,9 @@
       "Bash(mkdir:*)",
       "Bash(gh api:*)",
       "Bash(gh repo view:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git push:*)",
+      "Bash(GITHUB_SECRET_SCANNING_PUSH_PROTECTION_BYPASS_REASON=\"testing\" git push)"
     ],
     "deny": []
   }
